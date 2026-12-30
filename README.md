@@ -10,6 +10,7 @@ Project áp dụng LEMP stack (Linux, Nginx, MySQL, PHP) để xây dựng websi
 ├── database/           # Kết nối database và các file SQL
 ├── images/             # Ảnh bìa sách
 ├── includes/           # Phần dùng chung: header, navbar, footer
+├── style/              # CSS, màu theme sáng/tối
 │
 ├── index.php           # Danh sách sách
 ├── book.php            # Chi tiết sách và mục lục
@@ -22,6 +23,7 @@ Project áp dụng LEMP stack (Linux, Nginx, MySQL, PHP) để xây dựng websi
 - Xem danh sách sách
 - Xem chi tiết sách và mục lục
 - Đọc sách theo từng chương, chuyển chương trước/sau
+- Đổi theme sáng/tối, ghi nhớ lựa chọn của người dùng
 - Giao diện hiển thị tốt trên máy tính và điện thoại
 
 ### Khác
@@ -34,7 +36,8 @@ Project áp dụng LEMP stack (Linux, Nginx, MySQL, PHP) để xây dựng websi
 - Nginx: Web server phục vụ và triển khai ứng dụng
 - Linux (Ubuntu): Môi trường phát triển và triển khai
 - HTML: Cấu trúc trang web
-- Bootstrap: Giao diện
+- Bootstrap, CSS: Giao diện
+- JavaScript: Đổi theme sáng/tối
 
 ## Cơ sở dữ liệu
 ```text
@@ -55,7 +58,7 @@ CHAPTERS (chapterID, bookID, chapterNumber, title, content)
       ┌───────┴───────┐
       ▼               ▼
   File tĩnh        PHP-FPM
-    (ảnh)             │
+  (ảnh, CSS)          │
                       ▼
                 Ứng dụng PHP
                       │
@@ -74,31 +77,25 @@ sudo apt install git nginx mysql-server php-fpm php-mysql
 
 **2. Tải project**
 ```bash
-sudo git clone https://github.com/hbinh331/prj1.git /var/www/prj1
-cd /var/www/prj1
+sudo git clone https://github.com/hbinh331/project1-readme.md.git /var/www/readme-md
+cd /var/www/readme-md
 ```
 
-**3. Tạo database và nạp dữ liệu**
+**3. Tạo database, user và nạp dữ liệu**
 ```bash
 sudo mysql < database/init.sql
 sudo mysql --default-character-set=utf8mb4 < database/insert.sql
 ```
+Nếu dùng mật khẩu khác, sửa trong cả `database/init.sql` và `database/connectdb.php` trước khi chạy.
 
-**4. Tạo user cho database**
-```bash
-sudo mysql -e "CREATE USER IF NOT EXISTS 'readme_md'@'localhost' IDENTIFIED BY 'binh';
-GRANT ALL PRIVILEGES ON readme_md.* TO 'readme_md'@'localhost';"
-```
-Nếu dùng mật khẩu khác, sửa ở lệnh trên và trong `database/connectdb.php`.
-
-**5. Cấu hình Nginx**
+**4. Cấu hình Nginx**
 
 Tạo file `/etc/nginx/sites-available/readme-md`:
 ```nginx
 server {
     listen 80;
     server_name readme-md.localhost;
-    root /var/www/prj1;
+    root /var/www/readme-md;
     index index.php;
 
     location / {
@@ -124,6 +121,6 @@ sudo nginx -t
 sudo systemctl reload nginx
 ```
 
-**6. Mở website**
+**5. Mở website**
 
 Truy cập http://readme-md.localhost
