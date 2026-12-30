@@ -1,0 +1,23 @@
+CREATE DATABASE IF NOT EXISTS readme_md CHARACTER SET utf8mb4;
+USE readme_md;
+
+CREATE USER IF NOT EXISTS 'readme_md'@'localhost' IDENTIFIED BY 'binh';
+GRANT ALL PRIVILEGES ON readme_md.* TO 'readme_md'@'localhost';
+
+CREATE TABLE IF NOT EXISTS BOOKS (
+    bookID INT AUTO_INCREMENT PRIMARY KEY,
+    title VARCHAR(255) NOT NULL,
+    author VARCHAR(255) NOT NULL,
+    description TEXT NOT NULL,
+    cover VARCHAR(255) NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS CHAPTERS (
+    chapterID INT AUTO_INCREMENT PRIMARY KEY,
+    bookID INT NOT NULL,
+    title VARCHAR(255) NOT NULL,
+    content MEDIUMTEXT NOT NULL,
+    chapterNumber INT NOT NULL,
+    FOREIGN KEY (bookID) REFERENCES BOOKS(bookID) ON DELETE CASCADE,
+    UNIQUE (bookID, chapterNumber) 
+);

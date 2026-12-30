@@ -1,0 +1,51 @@
+/* Sáng: giấy cũ */
+[data-bs-theme=light] {
+    --bs-body-bg: #f4ecd8;                  /* nền trang, card, mục lục */
+    --bs-body-color: #3b3024;               /* chữ */
+    --bs-tertiary-bg-rgb: 233, 222, 196;    /* nền navbar */
+    --bs-secondary-rgb: 107, 91, 71;        /* chữ phụ: tác giả, chân trang */
+    --bs-link-color-rgb: 125, 74, 30;       /* link */
+    --bs-link-hover-color-rgb: 90, 51, 18;
+    --bs-border-color: #d8c9a6;             /* viền */
+    --mau-nhan: #7d4a1e;                    /* nút */
+    --mau-nhan-dam: #5a3312;                /* nút khi rê chuột */
+    --chu-tren-nut: #fbf6ea;
+}
+
+/* Tối: nâu cà phê, chữ màu giấy */
+[data-bs-theme=dark] {
+    --bs-body-bg: #211b16;
+    --bs-body-color: #e2d6bf;
+    --bs-tertiary-bg-rgb: 46, 38, 31;
+    --bs-secondary-rgb: 176, 160, 136;
+    --bs-link-color-rgb: 217, 168, 102;
+    --bs-link-hover-color-rgb: 235, 196, 140;
+    --bs-border-color: #4a3d31;
+    --mau-nhan: #d9a866;
+    --mau-nhan-dam: #ebc48c;
+    --chu-tren-nut: #211b16;
+}
+
+/* Nút: dùng chung cho cả hai theme */
+.btn-primary {
+    --bs-btn-bg: var(--mau-nhan);
+    --bs-btn-border-color: var(--mau-nhan);
+    --bs-btn-color: var(--chu-tren-nut);
+    --bs-btn-hover-bg: var(--mau-nhan-dam);
+    --bs-btn-hover-border-color: var(--mau-nhan-dam);
+    --bs-btn-hover-color: var(--chu-tren-nut);
+    --bs-btn-active-bg: var(--mau-nhan-dam);
+    --bs-btn-active-border-color: var(--mau-nhan-dam);
+    --bs-btn-active-color: var(--chu-tren-nut);
+}
+
+.btn-outline-primary {
+    --bs-btn-color: var(--mau-nhan);
+    --bs-btn-border-color: var(--mau-nhan);
+    --bs-btn-hover-bg: var(--mau-nhan);
+    --bs-btn-hover-border-color: var(--mau-nhan);
+    --bs-btn-hover-color: var(--chu-tren-nut);
+    --bs-btn-active-bg: var(--mau-nhan);
+    --bs-btn-active-border-color: var(--mau-nhan);
+    --bs-btn-active-color: var(--chu-tren-nut);
+}
